@@ -33,40 +33,40 @@ ht-degree: 0%
 ---
 # Konfigurieren von Umgebungsvariablen für die Bereitstellung
 
-Die `.magento.env.yaml`-Datei verwendet Umgebungsvariablen, um die Verwaltung von Build- und Bereitstellungsaktionen in allen Ihren Umgebungen zu zentralisieren, einschließlich Pro-Staging und Produktion. Um eindeutige Aktionen in jeder Umgebung zu konfigurieren, müssen Sie diese Datei in jeder Umgebung ändern.
+Die Datei `.magento.env.yaml` verwendet Umgebungsvariablen, um die Verwaltung von Build- und Bereitstellungsaktionen in allen Ihren Umgebungen zu zentralisieren, einschließlich Pro-Staging und Produktion. Um eindeutige Aktionen in jeder Umgebung zu konfigurieren, müssen Sie diese Datei in jeder Umgebung ändern.
 
 >[!TIP]
 >
->Bei YAML-Dateien wird zwischen Groß- und Kleinschreibung unterschieden und es werden keine Registerkarten zugelassen. Achten Sie darauf, in der gesamten `.magento.env.yaml`-Datei konsistente Einzüge zu verwenden. Andernfalls funktioniert Ihre Konfiguration möglicherweise nicht wie erwartet. Die Beispiele in der Dokumentation und in der Beispieldatei verwenden _Einzug mit_ Leerzeichen. Verwenden Sie den Befehl [ece-tools validate](#validate-configuration-file), um Ihre Konfiguration zu überprüfen.
+>Bei YAML-Dateien wird zwischen Groß- und Kleinschreibung unterschieden und es werden keine Registerkarten zugelassen. Achten Sie darauf, in der gesamten Datei `.magento.env.yaml` einen konsistenten Einzug zu verwenden, da Ihre Konfiguration sonst möglicherweise nicht wie erwartet funktioniert. Für die Beispiele in der Dokumentation und in der Beispieldatei wird eine _Einrückung mit zwei Leerzeichen_ verwendet. Verwenden Sie den Befehl [ece-tools validate](#validate-configuration-file), um Ihre Konfiguration zu überprüfen.
 
 ## Dateistruktur
 
-Die `.magento.env.yaml`-Datei enthält zwei Abschnitte: `stage` und `log`. Im Abschnitt `stage` werden Aktionen gesteuert, die während der Phasen des [Cloud-Bereitstellungsprozesses](../deploy/process.md) auftreten.
+Die Datei `.magento.env.yaml` enthält zwei Abschnitte: `stage` und `log`. Der Abschnitt `stage` steuert Aktionen, die während der Phasen des [Cloud-Bereitstellungsprozesses](../deploy/process.md) auftreten.
 
-- `stage` - Verwenden Sie den Abschnitt Phase , um bestimmte Aktionen für die folgenden Bereitstellungsphasen zu definieren:
+- `stage` - Verwenden Sie den Abschnitt „Phase“, um bestimmte Aktionen für die folgenden Bereitstellungsphasen zu definieren:
   - `global` - Steuert Aktionen sowohl in der Erstellungs-, der Bereitstellungs- als auch in der Nachbereitstellungsphase. Sie können diese Einstellungen in den Abschnitten Erstellen, Bereitstellen und Nach der Bereitstellung überschreiben.
-  - `build` - Steuert Aktionen nur in der Erstellungsphase. Wenn Sie in diesem Abschnitt keine Einstellungen angeben, verwendet die Build-Phase Einstellungen aus dem Abschnitt Global .
+  - `build` - Steuert Aktionen nur in der Build-Phase. Wenn Sie in diesem Abschnitt keine Einstellungen angeben, verwendet die Build-Phase Einstellungen aus dem Abschnitt Global .
   - `deploy` - Steuert Aktionen nur in der Bereitstellungsphase. Wenn Sie in diesem Abschnitt keine Einstellungen angeben, verwendet die Bereitstellungsphase Einstellungen aus dem Abschnitt „Global“.
-  - `post-deploy` - Steuert Aktionen _nach_ Bereitstellung der Anwendung und _danach_ beginnt der Container Verbindungen zu akzeptieren.
-- `log` - Im Abschnitt „Protokoll“ können Sie [Benachrichtigungen](set-up-notifications.md) einschließlich Benachrichtigungstypen und Detaillierungsgrad konfigurieren.
+  - `post-deploy` - Steuert Aktionen _nach_ der Bereitstellung der Anwendung und _nach_ beginnt der Container mit der Annahme von Verbindungen.
+- `log` - Verwenden Sie den Protokollabschnitt, um [Benachrichtigungen](set-up-notifications.md) zu konfigurieren, einschließlich Benachrichtigungstypen und Detaillierungsgrad.
   - `slack` - Konfigurieren Sie eine Nachricht, die an einen Slack-Bot gesendet werden soll.
   - `email` - Konfigurieren Sie eine E-Mail, die an einen oder mehrere E-Mail-Empfänger gesendet werden soll.
-  - [Protokollhandler](log-handlers.md): Konfigurieren Sie Meldungen zu Hardware- und Softwareanwendungen, die an einen Remote-Protokollierungsserver gesendet werden.
+  - [Protokoll-Handler](log-handlers.md): Konfigurieren von Meldungen zu Hardware- und Softwareanwendungen, die an einen Remote-Protokollierungsserver gesendet werden.
 
 ### Umgebungsvariablen
 
-Das `ece-tools` legt Werte in der `env.php` anhand von Werten aus [Cloud-Variablen](variables-cloud.md), in der [!DNL Cloud Console] festgelegten Variablen und der `.magento.env.yaml`-Konfigurationsdatei fest. Die Umgebungsvariablen in der `.magento.env.yaml`-Datei passen die Cloud-Umgebung an, indem sie Ihre bestehende Commerce-Konfiguration überschreiben. Wenn ein Standardwert `Not Set` ist, führt das `ece-tools`-Paket die Aktion **NO** durch und verwendet den [!DNL Commerce] Standardwert oder den Wert aus der Konfiguration „MAGENTO_CLOUD_RELATIONSHIPS“. Wenn der Standardwert festgelegt ist, setzt das `ece-tools`-Paket diesen Standardwert.
+Das Paket `ece-tools` legt Werte in der Datei `env.php` auf der Grundlage von Werten aus [Cloud-Variablen](variables-cloud.md), in der Datei [!DNL Cloud Console] festgelegten Variablen und der Konfigurationsdatei `.magento.env.yaml` fest. Die Umgebungsvariablen in der Datei `.magento.env.yaml` passen die Cloud-Umgebung an, indem sie Ihre bestehende Commerce-Konfiguration überschreiben. Wenn ein Standardwert `Not Set` ist, führt das `ece-tools`-Paket die Aktion **NEIN** durch und verwendet den [!DNL Commerce]-Standardwert oder den Wert aus der MAGENTO_CLOUD_RELATIONSHIPS-Konfiguration. Wenn der Standardwert festgelegt ist, dient das Paket `ece-tools` dazu, diesen Standardwert festzulegen.
 
-Die folgenden Themen enthalten detaillierte Definitionen aller Variablen, die Sie in der `.magento.env.yaml`-Datei verwenden können, z. B. ob ein Standardwert festgelegt ist oder nicht:
+Die folgenden Themen enthalten detaillierte Definitionen aller Variablen, die Sie in der Datei `.magento.env.yaml` verwenden können, z. B. ob ein Standardwert festgelegt ist oder nicht:
 
-- [Global](variables-global.md) - Variablen steuern Aktionen in jeder Phase: Erstellen, Bereitstellen und Nachbereitstellen
-- [Build](variables-build.md) - Variablen steuern Buildaktionen
+- [Global](variables-global.md) - Variablen steuern Aktionen in jeder Phase: erstellen, bereitstellen und nach der Bereitstellung
+- [Build](variables-build.md) - Variablen steuern Build-Aktionen
 - [Bereitstellen](variables-deploy.md) - Variablen steuern Bereitstellungsaktionen
-- [Nach der Bereitstellung](variables-post-deploy.md) - Variablen steuern Aktionen nach der Bereitstellung
+- [Nach der Bereitstellung](variables-post-deploy.md): Variablen steuern Aktionen nach der Bereitstellung
 
 ### Erstellen einer Konfigurationsdatei über CLI
 
-Sie können eine `.magento.env.yaml` Konfigurationsdatei für eine Cloud-Umgebung mithilfe der folgenden `ece-tools`-Befehle generieren.
+Sie können eine `.magento.env.yaml`-Konfigurationsdatei für eine Cloud-Umgebung mithilfe der folgenden `ece-tools`-Befehle generieren.
 
 >Erstellt eine Konfigurationsdatei
 
@@ -96,7 +96,7 @@ stage:
     CLEAN_STATIC_FILES: false
 ```
 
-Sie können den Befehl `cloud:config:update` verwenden, um die neue Datei zu aktualisieren. Beispielsweise ändert der folgende Befehl den `SCD_THREADS` und fügt die `SCD_COMPRESSION_TIMEOUT` hinzu:
+Sie können den Befehl `cloud:config:update` verwenden, um die neue Datei zu aktualisieren. Beispielsweise ändert der folgende Befehl den Wert `SCD_THREADS` und fügt die Konfiguration `SCD_COMPRESSION_TIMEOUT` hinzu:
 
 ```bash
 php vendor/bin/ece-tools cloud:config:update '{"stage":{"build":{"SCD_THREADS":3, "SCD_COMPRESSION_TIMEOUT":1000}}}'
@@ -115,7 +115,7 @@ stage:
 
 ### Konfigurationsdatei validieren
 
-Verwenden Sie den folgenden `ece-tools`-Befehl, um die `.magento.env.yaml`-Konfigurationsdatei zu validieren, bevor Sie Änderungen an die Remote-Cloud-Umgebung pushen.
+Verwenden Sie den folgenden `ece-tools`-Befehl, um die Konfigurationsdatei `.magento.env.yaml` zu validieren, bevor Sie Änderungen an die Remote-Cloud-Umgebung pushen.
 
 ```bash
 php ./vendor/bin/ece-tools cloud:config:validate
@@ -132,7 +132,7 @@ The NOT_EXIST_OPTION variable is not allowed in configuration.
 
 ## PHP-Konstanten
 
-Sie können PHP-Konstanten in `.magento.env.yaml` Dateidefinitionen anstelle von hartcodierten Werten verwenden. Das folgende Beispiel definiert die `driver_options` mithilfe einer PHP-Konstante:
+Sie können PHP-Konstanten in `.magento.env.yaml` Dateidefinitionen anstelle von hartcodierten Werten verwenden. Das folgende Beispiel definiert den `driver_options` mithilfe einer PHP-Konstante:
 
 ```yaml
 stage:
@@ -150,11 +150,11 @@ stage:
 
 >[!WARNING]
 >
->Das konstante Parsen funktioniert nicht, wenn eine `symfony/yaml` Paketversion vor 3.2 verwendet wird.
+>Das konstante Parsen funktioniert nicht, wenn eine `symfony/yaml`-Paketversion vor 3.2 verwendet wird.
 
 ## Fehlerbehandlung
 
-Wenn ein Fehler aufgrund eines unerwarteten Werts in der `.magento.env.yaml`-Konfigurationsdatei auftritt, erhalten Sie eine Fehlermeldung. Beispielsweise enthält die folgende Fehlermeldung eine Liste empfohlener Änderungen an jedem Element mit einem unerwarteten Wert, wobei manchmal gültige Optionen bereitgestellt werden:
+Wenn ein Fehler aufgrund eines unerwarteten Werts in der Konfigurationsdatei `.magento.env.yaml` auftritt, erhalten Sie eine Fehlermeldung. Beispielsweise enthält die folgende Fehlermeldung eine Liste empfohlener Änderungen an jedem Element mit einem unerwarteten Wert, wobei manchmal gültige Optionen bereitgestellt werden:
 
 ```
 - Environment configuration is not valid. Please correct .magento.env.yaml file with next suggestions:
