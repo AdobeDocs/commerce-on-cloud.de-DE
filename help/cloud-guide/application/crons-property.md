@@ -29,9 +29,9 @@ ht-degree: 0%
 
 Adobe Commerce verwendet die `crons`-Eigenschaft zum Planen sich wiederholender Aktivitäten. Dies eignet sich ideal für die Planung einer bestimmten Aufgabe, die zu bestimmten Tageszeiten ausgeführt werden soll. Aufgrund der Beschaffenheit schreibgeschützter Umgebungen kann in der Web-Instanz für Adobe Commerce jeweils nur ein Cron-Auftrag für Cloud-Infrastrukturprojekte ausgeführt werden. Es empfiehlt sich, langwierige Aufgaben in kleinere Aufgaben in der Warteschlange aufzuteilen. Alternativ können Sie eine [Worker-Instanz](workers-property.md) erstellen.
 
-Adobe empfiehlt, `crons` als [Dateisysteminhaber](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/file-system/configure-permissions) auszuführen. _nicht_ `crons` als `root` oder als Webserverbenutzer ausführen.
+Adobe empfiehlt, `crons` als [Dateisysteminhaber](https://experienceleague.adobe.com/de/docs/commerce-operations/installation-guide/prerequisites/file-system/configure-permissions) auszuführen. _nicht_ `crons` als `root` oder als Webserverbenutzer ausführen.
 
-Diese Konfiguration unterscheidet sich von lokalen Bereitstellungen von Adobe Commerce, die über mehrere standardmäßige Cron-Aufträge verfügen. Siehe [Cron-Aufträge konfigurieren](https://experienceleague.adobe.com/en/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) im _Konfigurationshandbuch_.
+Diese Konfiguration unterscheidet sich von lokalen Bereitstellungen von Adobe Commerce, die über mehrere standardmäßige Cron-Aufträge verfügen. Siehe [Cron-Aufträge konfigurieren](https://experienceleague.adobe.com/de/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) im _Konfigurationshandbuch_.
 
 ## Einrichten von Cron-Aufträgen
 
@@ -71,7 +71,7 @@ Obwohl Sie `crontab` verwenden können, um die Konfiguration für Pro-Projekte z
 
    >[!NOTE]
    >
-   >Wenn der Befehl `crontab -l` einen `Command not found`-Fehler zurückgibt (nur in Pro-Staging- und Produktionsumgebungen), müssen Sie [ein Adobe Commerce-Support-Ticket &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) einreichen, um die Konfigurationsoption „Self-Service-Crons“ für Ihr Projekt zu aktivieren.
+   >Wenn der Befehl `crontab -l` einen `Command not found`-Fehler zurückgibt (nur in Pro-Staging- und Produktionsumgebungen), müssen Sie [ein Adobe Commerce-Support-Ticket &#x200B;](https://experienceleague.adobe.com/de/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) einreichen, um die Konfigurationsoption „Self-Service-Crons“ für Ihr Projekt zu aktivieren.
 
 Das folgende Beispiel zeigt die Ausgabe `crontab` für eine Umgebung, die nur die Standardkonfiguration `crons` hat:
 
@@ -139,7 +139,7 @@ Auf der Adobe Commerce auf der Cloud-Infrastrukturplattform können Sie Anpassun
 >
 >Für Starterumgebungen und Pro `integration`-Umgebungen beträgt das Mindestintervall einmal pro fünf Minuten. Bei Pro-Staging- und Produktionsumgebungen beträgt das Mindestintervall einmal pro Minute. Es können keine häufigeren Intervalle als die standardmäßigen Mindestwerte konfiguriert werden.
 
-In Adobe Commerce Pro-Projekten muss die Funktion [automatisches Kronen](#set-up-cron-jobs) in Ihrem Projekt aktiviert sein, bevor Sie mit der Datei `.magento.app.yaml` benutzerdefinierte Kronen-Aufträge zu Staging- und Produktionsumgebungen hinzufügen können. Wenn diese Funktion nicht aktiviert ist, [Senden Sie ein Adobe Commerce-Support-Ticket](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket), um automatische Abkürzungen zu aktivieren.
+In Adobe Commerce Pro-Projekten muss die Funktion [automatisches Kronen](#set-up-cron-jobs) in Ihrem Projekt aktiviert sein, bevor Sie mit der Datei `.magento.app.yaml` benutzerdefinierte Kronen-Aufträge zu Staging- und Produktionsumgebungen hinzufügen können. Wenn diese Funktion nicht aktiviert ist, [Senden Sie ein Adobe Commerce-Support-Ticket](https://experienceleague.adobe.com/de/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket), um automatische Abkürzungen zu aktivieren.
 
 **Hinzufügen benutzerdefinierter Cron-Aufträge**:
 
@@ -213,7 +213,7 @@ Sie können Informationen zur Cron-Verarbeitung für jede Umgebung in den Protok
 
 In den folgenden Adobe Commerce-Support-Artikeln finden Sie Hilfe bei der Fehlerbehebung bei Problemen im Zusammenhang mit Cron:
 
-- [Cron-Aufgaben Sperren von Aufgaben aus anderen Gruppen](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/cron-tasks-lock-tasks-from-other-groups)
+- [Cron-Aufgaben Sperren von Aufgaben aus anderen Gruppen](https://experienceleague.adobe.com/de/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/cron-tasks-lock-tasks-from-other-groups)
 
-- [Setzt blockierte Cron-Aufträge manuell in der Cloud zurück](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/how-to/reset-stuck-magento-cron-jobs-manually-on-cloud)
+- [Setzt blockierte Cron-Aufträge manuell in der Cloud zurück](https://experienceleague.adobe.com/de/docs/commerce-knowledge-base/kb/how-to/reset-stuck-magento-cron-jobs-manually-on-cloud)
 
