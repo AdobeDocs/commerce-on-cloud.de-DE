@@ -1,6 +1,6 @@
 ---
 title: Crons-Eigenschaft
-description: Siehe Beispiele zum Konfigurieren der Eigenschaft „crons“ in der Konfigurationsdatei der [!DNL Commerce].
+description: Siehe Beispiele zum Konfigurieren der Eigenschaft „crons“ in der Konfigurationsdatei der Anwendung [!DNL Commerce].
 feature: Cloud, Configuration
 exl-id: ff176cb1-5b6c-48a0-ad3c-56cc1d606c97
 TQID: 'https://experienceleague.adobe.com/E7qXe1VmZezG9AqJ2rchTUmbTibU0pNaGdqb00MkcXo'
@@ -27,22 +27,22 @@ ht-degree: 0%
 ---
 # Crons-Eigenschaft
 
-Adobe Commerce verwendet die `crons`-Eigenschaft zum Planen sich wiederholender Aktivitäten. Dies eignet sich ideal für die Planung einer bestimmten Aufgabe, die zu bestimmten Tageszeiten ausgeführt werden soll. Aufgrund der Beschaffenheit schreibgeschützter Umgebungen kann in der Web-Instanz für Adobe Commerce jeweils nur ein Cron-Auftrag für Cloud-Infrastrukturprojekte ausgeführt werden. Es empfiehlt sich, langwierige Aufgaben in kleinere Aufgaben in der Warteschlange aufzuteilen. Alternativ können Sie eine [Worker-Instanz“ &#x200B;](workers-property.md).
+Adobe Commerce verwendet die `crons`-Eigenschaft zum Planen sich wiederholender Aktivitäten. Dies eignet sich ideal für die Planung einer bestimmten Aufgabe, die zu bestimmten Tageszeiten ausgeführt werden soll. Aufgrund der Beschaffenheit schreibgeschützter Umgebungen kann in der Web-Instanz für Adobe Commerce jeweils nur ein Cron-Auftrag für Cloud-Infrastrukturprojekte ausgeführt werden. Es empfiehlt sich, langwierige Aufgaben in kleinere Aufgaben in der Warteschlange aufzuteilen. Alternativ können Sie eine [Worker-Instanz](workers-property.md) erstellen.
 
-Adobe empfiehlt, `crons` als [Dateisysteminhaber“ &#x200B;](https://experienceleague.adobe.com/de/docs/commerce-operations/installation-guide/prerequisites/file-system/configure-permissions). Führen _nicht_ `crons` als `root` oder als Webserverbenutzer aus.
+Adobe empfiehlt, `crons` als [Dateisysteminhaber](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/file-system/configure-permissions) auszuführen. _nicht_ `crons` als `root` oder als Webserverbenutzer ausführen.
 
-Diese Konfiguration unterscheidet sich von lokalen Bereitstellungen von Adobe Commerce, die über mehrere standardmäßige Cron-Aufträge verfügen. Siehe [Konfigurieren von Cron](https://experienceleague.adobe.com/de/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) im _Konfigurationshandbuch_.
+Diese Konfiguration unterscheidet sich von lokalen Bereitstellungen von Adobe Commerce, die über mehrere standardmäßige Cron-Aufträge verfügen. Siehe [Cron-Aufträge konfigurieren](https://experienceleague.adobe.com/en/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) im _Konfigurationshandbuch_.
 
 ## Einrichten von Cron-Aufträgen
 
-Die `crons` Eigenschaft beschreibt Prozesse, die nach einem Zeitplan ausgelöst werden. Für jeden Auftrag sind ein Name und die folgenden Optionen erforderlich:
+Die Eigenschaft `crons` beschreibt Prozesse, die nach einem Zeitplan ausgelöst werden. Für jeden Auftrag sind ein Name und die folgenden Optionen erforderlich:
 
 - `spec` - Der für die Planung verwendete Cron-Ausdruck.
 - `cmd` - Der Befehl, der auf `start` und `stop` ausgeführt werden soll.
 - `shutdown_timeout`—(_Optional_) Wenn ein Cron-Auftrag abgebrochen wird, ist dies die Anzahl der Sekunden, nach denen ein SIGKILL-Signal gesendet wird, um den Auftrag oder Prozess zu stoppen. Der Standardwert ist 10 Sekunden.
-- `timeout` - (_Optional_) Die maximale Zeit, die ein Cron-Auftrag vor einer Zeitüberschreitung ausgeführt werden kann. Standardmäßig ist der maximal zulässige Wert von 86400 Sekunden (24 Stunden) festgelegt.
+- `timeout`—(_Optional_) Die maximale Zeit, die ein Cron-Auftrag vor der Zeitüberschreitung ausgeführt werden kann. Standardmäßig ist der maximal zulässige Wert von 86400 Sekunden (24 Stunden) festgelegt.
 
-Standardmäßig weist jedes Commerce-Cloud-Projekt die folgende `crons` in der `.magento.app.yaml` auf:
+Standardmäßig weist jedes Commerce-Cloud-Projekt die folgende Standardkonfiguration `crons` in der Datei `.magento.app.yaml` auf:
 
 ```yaml
 crons:
@@ -51,15 +51,15 @@ crons:
         cmd: "php bin/magento cron:run"
 ```
 
-Wenn für Ihr Projekt benutzerdefinierte Cron-Aufträge erforderlich sind, können Sie sie zur standardmäßigen `crons` hinzufügen. Siehe [Erstellen eines Cron-Auftrags](#build-a-cron-job).
+Wenn für Ihr Projekt benutzerdefinierte Cron-Aufträge erforderlich sind, können Sie sie zur Standardkonfiguration `crons` hinzufügen. Siehe [Cron-Auftrag erstellen](#build-a-cron-job).
 
 ### `crontab`
 
-Adobe Commerce hat Pro-Projekten eine Konfigurationsoption „auto-crons“ hinzugefügt, um die Self-Service-`crons` in den Staging- und Produktionsumgebungen zu unterstützen. Wenn diese Option aktiviert ist, können Sie `crontab` verwenden, um die Cron-Konfiguration zu überprüfen. Dies ist _nicht_ bei Starter-Projekten verfügbar.
+Adobe Commerce hat eine Konfigurationsoption „auto-crons“ nur zu Pro-Projekten hinzugefügt, um die Self-Service-Konfiguration `crons` in den Staging- und Produktionsumgebungen zu unterstützen. Wenn diese Option aktiviert ist, können Sie `crontab` verwenden, um die Cron-Konfiguration zu überprüfen. Dies ist _nicht_ bei Ausgangsprojekten verfügbar.
 
-Obwohl Sie `crontab` verwenden können, um die Konfiguration in Pro-Projekten zu überprüfen, verwendet Adobe Commerce keine `crontab`, um Cron-Aufträge für Sites auszuführen, die in der Cloud-Infrastruktur bereitgestellt sind.
+Obwohl Sie `crontab` verwenden können, um die Konfiguration für Pro-Projekte zu überprüfen, verwendet Adobe Commerce `crontab` nicht zum Ausführen von Cron-Aufträgen für Sites, die in der Cloud-Infrastruktur bereitgestellt sind.
 
-**So überprüfen Sie die Cron-Konfiguration in Pro-Umgebungen**:
+**Überprüfung der Cron-Konfiguration in Pro-Umgebungen**:
 
 1. Verwenden Sie [SSH](../development/secure-connections.md#use-an-ssh-command), um sich bei der Remote-Umgebung anzumelden.
 
@@ -71,9 +71,9 @@ Obwohl Sie `crontab` verwenden können, um die Konfiguration in Pro-Projekten zu
 
    >[!NOTE]
    >
-   >Wenn der Befehl `crontab -l` einen `Command not found` zurückgibt (nur in Pro-Staging- und Produktionsumgebungen), müssen Sie [ein Adobe Commerce-Support-Ticket &#x200B;](https://experienceleague.adobe.com/de/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket), um die Konfigurationsoption „Self-Service-Crons“ für Ihr Projekt zu aktivieren.
+   >Wenn der Befehl `crontab -l` einen `Command not found`-Fehler zurückgibt (nur in Pro-Staging- und Produktionsumgebungen), müssen Sie [ein Adobe Commerce-Support-Ticket ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) einreichen, um die Konfigurationsoption „Self-Service-Crons“ für Ihr Projekt zu aktivieren.
 
-Das folgende Beispiel zeigt die `crontab` Ausgabe für eine Umgebung, die nur die standardmäßige `crons`-Konfiguration hat:
+Das folgende Beispiel zeigt die Ausgabe `crontab` für eine Umgebung, die nur die Standardkonfiguration `crons` hat:
 
 ```
 username@hostname:~$ crontab -l
@@ -88,11 +88,11 @@ MAILTO=""
 
 ## Erstellen eines Cron-Vorgangs
 
-Ein Cron-Auftrag enthält den Zeitplan und die Zeitvorgabe sowie den Befehl zur Ausführung zur geplanten Zeit. Bei Starter- und Pro `integration`-Umgebungen beträgt das Mindestintervall einmal pro fünf Minuten. Bei Pro-Staging- und Produktionsumgebungen beträgt das Mindestintervall einmal pro Minute. In Adobe Commerce in der Cloud-Infrastruktur fügen Sie der `.magento.app.yaml` im Abschnitt `crons` benutzerdefinierte Cron-Aufträge hinzu. Das allgemeine Format ist für die Planung `spec` und `cmd`, um den auszuführenden Befehl oder das auszuführende benutzerdefinierte Skript anzugeben.
+Ein Cron-Auftrag enthält den Zeitplan und die Zeitvorgabe sowie den Befehl zur Ausführung zur geplanten Zeit. Für Starterumgebungen und Pro `integration`-Umgebungen beträgt das Mindestintervall einmal pro fünf Minuten. Bei Pro-Staging- und Produktionsumgebungen beträgt das Mindestintervall einmal pro Minute. In Adobe Commerce in der Cloud-Infrastruktur fügen Sie der Datei `.magento.app.yaml` im Abschnitt `crons` benutzerdefinierte Cron-Aufträge hinzu. Das allgemeine Format ist `spec` für die Planung und `cmd`, um den auszuführenden Befehl oder das auszuführende benutzerdefinierte Skript anzugeben.
 
 ### Technische Daten
 
-Adobe Commerce verwendet einen Ausdruck mit fünf Werten für eine `crons` (Spezifikation): `* * * * *`
+Adobe Commerce verwendet einen Ausdruck mit fünf Werten für eine `crons`-Spezifikation (Spezifikation): `* * * * *`
 
 1. Minute (0 bis 59) Für alle Starter- und Pro-Umgebungen beträgt die für Cron-Aufträge unterstützte Mindestfrequenz fünf Minuten. Möglicherweise müssen Sie die Einstellungen in Ihrem Administrator konfigurieren.
 2. Stunde (0 bis 23)
@@ -103,19 +103,19 @@ Adobe Commerce verwendet einen Ausdruck mit fünf Werten für eine `crons` (Spez
 Einige Beispiele:
 
 - `00 */3 * * *` wird alle drei Stunden in der ersten Minute ausgeführt (12:00 Uhr, 3:00 Uhr, 6:00 Uhr)
-- `20 */8 * * *` wird alle 8 Stunden um Minute 20 ausgeführt (12:20 Uhr, 8:20 Uhr, 16:20 Uhr)
-- `00 00 * * *` läuft einmal täglich um Mitternacht
-- `00 * * * 1` läuft einmal pro Woche am Montag um Mitternacht.
+- `20 */8 * * *` wird alle 8 Stunden um Minute 20 ausgeführt (08:20, 08:20, 16:20)
+- `00 00 * * *` wird einmal täglich um Mitternacht ausgeführt
+- `00 * * * 1` wird einmal pro Woche am Montag um Mitternacht ausgeführt.
 
 >[!NOTE]
 >
->Die in der `.magento.app.yaml` angegebene `crons` basiert auf der Zeitzone des Servers, nicht auf der Zeitzone, die in den Speicherkonfigurationswerten in der Datenbank angegeben ist.
+>Die in der Datei `.magento.app.yaml` angegebene Zeitzone `crons` basiert auf der Zeitzone des Servers, nicht auf der Zeitzone, die in den Speicherkonfigurationswerten in der Datenbank angegeben ist.
 
 Berücksichtigen Sie bei der Festlegung der Zeitplanung die Zeit, die zum Abschließen der Aufgabe benötigt wird. Wenn Sie beispielsweise einen Auftrag alle drei Stunden ausführen und die Aufgabe 40 Minuten in Anspruch nimmt, können Sie den geplanten Zeitpunkt ändern.
 
 ### Befehl
 
-Die `cmd` gibt den auszuführenden Befehl oder das auszuführende benutzerdefinierte Skript an. Das Befehlsskriptformat kann Folgendes enthalten:
+`cmd` gibt den auszuführenden Befehl oder das auszuführende benutzerdefinierte Skript an. Das Befehlsskriptformat kann Folgendes enthalten:
 
 ```text
 <path-to-php-binary> <project-dir>/<script-command>
@@ -129,21 +129,21 @@ crons:
     cmd: "/usr/bin/php /app/abc123edf890/bin/magento export:start catalog_category_product"
 ```
 
-In diesem Beispiel ist `<path-to-php-binary>` `/usr/bin/php`. Das Installationsverzeichnis, das die Projekt-ID enthält, wird `/app/abc123edf890/bin/magento`, und die Skriptaktion wird `export:start catalog_category_product`.
+In diesem Beispiel ist `<path-to-php-binary>` `/usr/bin/php`. Das Installationsverzeichnis, das die Projekt-ID enthält, lautet `/app/abc123edf890/bin/magento`, und die Skriptaktion ist `export:start catalog_category_product`.
 
 ### Hinzufügen benutzerdefinierter Cron-Aufträge zu Ihrem Projekt
 
-Auf der Adobe Commerce auf der Cloud-Infrastrukturplattform können Sie Anpassungen zum `crons` Abschnitt der [`.magento.app.yaml`](../application/configure-app-yaml.md) hinzufügen.
+Auf der Adobe Commerce auf der Cloud-Infrastrukturplattform können Sie Anpassungen zum Abschnitt `crons` der Datei [`.magento.app.yaml`](../application/configure-app-yaml.md) hinzufügen.
 
 >[!NOTE]
 >
->Bei Starter- und Pro `integration`-Umgebungen beträgt das Mindestintervall einmal pro fünf Minuten. Bei Pro-Staging- und Produktionsumgebungen beträgt das Mindestintervall einmal pro Minute. Es können keine häufigeren Intervalle als die standardmäßigen Mindestwerte konfiguriert werden.
+>Für Starterumgebungen und Pro `integration`-Umgebungen beträgt das Mindestintervall einmal pro fünf Minuten. Bei Pro-Staging- und Produktionsumgebungen beträgt das Mindestintervall einmal pro Minute. Es können keine häufigeren Intervalle als die standardmäßigen Mindestwerte konfiguriert werden.
 
-In Adobe Commerce Pro-Projekten muss die [Funktion für automatisches &#x200B;](#set-up-cron-jobs)&quot; in Ihrem Projekt aktiviert sein, bevor Sie benutzerdefinierte Cron-Aufträge mithilfe der `.magento.app.yaml`-Datei zu Staging- und Produktionsumgebungen hinzufügen können. Wenn diese Funktion nicht aktiviert ist, [&#x200B; Sie &quot;Adobe Commerce-Support-Ticket &#x200B;](https://experienceleague.adobe.com/de/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket)&quot;, um automatische Klicks zu aktivieren.
+In Adobe Commerce Pro-Projekten muss die Funktion [automatisches Kronen](#set-up-cron-jobs) in Ihrem Projekt aktiviert sein, bevor Sie mit der Datei `.magento.app.yaml` benutzerdefinierte Kronen-Aufträge zu Staging- und Produktionsumgebungen hinzufügen können. Wenn diese Funktion nicht aktiviert ist, [Senden Sie ein Adobe Commerce-Support-Ticket](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket), um automatische Abkürzungen zu aktivieren.
 
-**So fügen Sie benutzerdefinierte Cron-Aufträge**:
+**Hinzufügen benutzerdefinierter Cron-Aufträge**:
 
-1. Bearbeiten Sie in Ihrer lokalen Entwicklungsumgebung die `.magento.app.yaml` im `/app` von Adobe Commerce.
+1. Bearbeiten Sie in Ihrer lokalen Entwicklungsumgebung die Datei `.magento.app.yaml` im Verzeichnis Adobe Commerce `/app`.
 
 1. Fügen Sie im Abschnitt `crons` Ihre Anpassung im folgenden Format hinzu:
 
@@ -157,7 +157,7 @@ In Adobe Commerce Pro-Projekten muss die [Funktion für automatisches &#x200B;](
            cmd: "<schedule_command>"
    ```
 
-   Im folgenden Beispiel exportiert der `productcatalog` den Produktkatalog alle acht Stunden und 20 Minuten nach der vollen Stunde.
+   Im folgenden Beispiel exportiert der Auftrag `productcatalog` den Produktkatalog alle acht Stunden und 20 Minuten nach der Stunde.
 
    ```yaml
    crons:
@@ -177,13 +177,13 @@ In Adobe Commerce Pro-Projekten muss die [Funktion für automatisches &#x200B;](
 
 ### Cron-Aufträge aktualisieren
 
-Um einen benutzerdefinierten Auftrag hinzuzufügen, zu entfernen oder zu aktualisieren, ändern Sie die Konfiguration im Abschnitt `crons` der `.magento.app.yaml`. Testen Sie dann die Aktualisierungen in der Remote-`integration`-Umgebung, bevor Sie die Änderungen in die Staging- und Produktionsumgebungen pushen.
+Um einen benutzerdefinierten Auftrag hinzuzufügen, zu entfernen oder zu aktualisieren, ändern Sie die Konfiguration im Abschnitt `crons` der Datei `.magento.app.yaml`. Testen Sie dann die Aktualisierungen in der Remote-`integration`-Umgebung, bevor Sie die Änderungen an die Staging- und Produktionsumgebungen pushen.
 
 ## Cron-Aufträge deaktivieren
 
-Sie können Cron-Aufträge manuell deaktivieren, bevor Sie Wartungsaufgaben wie die Neuindizierung oder die Cache-Bereinigung durchführen, um Leistungsprobleme zu vermeiden. Sie können die `ece-tools` CLI-`cron:disable` verwenden, um alle Cron-Aufträge zu deaktivieren und alle aktiven Cron-Prozesse zu stoppen.
+Sie können Cron-Aufträge manuell deaktivieren, bevor Sie Wartungsaufgaben wie die Neuindizierung oder die Cache-Bereinigung durchführen, um Leistungsprobleme zu vermeiden. Mit dem `ece-tools`-CLI-Befehl `cron:disable` können Sie alle Cron-Aufträge deaktivieren und alle aktiven Cron-Prozesse stoppen.
 
-**So deaktivieren Sie Cron-Aufträge**:
+**Cron-Aufträge deaktivieren**:
 
 1. Wechseln Sie auf Ihrer lokalen Workstation in Ihr Projektverzeichnis.
 
@@ -207,13 +207,13 @@ Sie können Cron-Aufträge manuell deaktivieren, bevor Sie Wartungsaufgaben wie 
 
 ## Fehlerbehebung bei Cron-Aufträgen
 
-Adobe hat das Adobe Commerce on Cloud Infrastructure-Paket aktualisiert, um die Cron-Verarbeitung auf der Adobe Commerce on Cloud Infrastructure-Plattform zu optimieren und Probleme mit Cron zu beheben. Wenn bei der Cron-Verarbeitung Probleme auftreten, stellen Sie sicher, dass Ihr Projekt die aktuelle Version des `ece-tools` verwendet. Siehe [Aktualisieren der ECE-Tools](../dev-tools/update-package.md).
+Adobe hat das Adobe Commerce on Cloud Infrastructure-Paket aktualisiert, um die Cron-Verarbeitung auf der Adobe Commerce on Cloud Infrastructure-Plattform zu optimieren und Probleme mit Cron zu beheben. Wenn bei der Cron-Verarbeitung Probleme auftreten, stellen Sie sicher, dass Ihr Projekt die neueste Version des `ece-tools`-Pakets verwendet. Siehe [Aktualisieren der ECE-Tools](../dev-tools/update-package.md).
 
 Sie können Informationen zur Cron-Verarbeitung für jede Umgebung in den Protokolldateien auf Anwendungsebene überprüfen. Siehe [Anwendungsprotokolle](../test/log-locations.md#application-logs).
 
 In den folgenden Adobe Commerce-Support-Artikeln finden Sie Hilfe bei der Fehlerbehebung bei Problemen im Zusammenhang mit Cron:
 
-- [Cron-Aufgaben Sperren von Aufgaben aus anderen Gruppen](https://experienceleague.adobe.com/de/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/cron-tasks-lock-tasks-from-other-groups)
+- [Cron-Aufgaben Sperren von Aufgaben aus anderen Gruppen](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/troubleshooting/miscellaneous/cron-tasks-lock-tasks-from-other-groups)
 
-- [Setzt blockierte Cron-Aufträge manuell in der Cloud zurück](https://experienceleague.adobe.com/de/docs/commerce-knowledge-base/kb/how-to/reset-stuck-magento-cron-jobs-manually-on-cloud)
+- [Setzt blockierte Cron-Aufträge manuell in der Cloud zurück](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/how-to/reset-stuck-magento-cron-jobs-manually-on-cloud)
 
