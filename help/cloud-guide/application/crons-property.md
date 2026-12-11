@@ -71,7 +71,7 @@ Obwohl Sie `crontab` verwenden können, um die Konfiguration für Pro-Projekte z
 
    >[!NOTE]
    >
-   >Wenn der Befehl `crontab -l` einen `Command not found`-Fehler zurückgibt (nur in Pro-Staging- und Produktionsumgebungen), müssen Sie [ein Adobe Commerce-Support-Ticket ](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) einreichen, um die Konfigurationsoption „Self-Service-Crons“ für Ihr Projekt zu aktivieren.
+   >Wenn der Befehl `crontab -l` einen `Command not found`-Fehler zurückgibt (nur in Pro-Staging- und Produktionsumgebungen), müssen Sie [ein Adobe Commerce-Support-Ticket &#x200B;](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) einreichen, um die Konfigurationsoption „Self-Service-Crons“ für Ihr Projekt zu aktivieren.
 
 Das folgende Beispiel zeigt die Ausgabe `crontab` für eine Umgebung, die nur die Standardkonfiguration `crons` hat:
 
