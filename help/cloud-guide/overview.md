@@ -43,7 +43,7 @@ Adobe Commerce in Cloud-Infrastrukturen bietet eine automatisierte Hosting-Platt
 
 >[!NOTE]
 >
->Weitere Informationen zur Sicherheit finden Sie in der Checkliste für den [Sicherheits-Launch](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/launch/checklist#security-configuration).
+>Weitere Informationen zur Sicherheit finden Sie in der Checkliste für den [Sicherheits-Launch](https://experienceleague.adobe.com/de/docs/commerce-on-cloud/user-guide/launch/checklist#security-configuration).
 
 Sehen Sie sich den [Technologie-Stack](architecture/tech-stack.md) im Detail an oder erfahren Sie mehr über bestimmte Funktionen und unterstützte Produkte in der [Cloud-Architektur für Commerce](architecture/cloud-architecture.md).
 
@@ -80,7 +80,7 @@ Das Handbuch zu Commerce in Cloud-Infrastrukturen setzt voraus, dass Sie über G
 
 - [Adobe Commerce-Entwicklerdokumentation](https://developer.adobe.com/commerce/docs/) (Adobe Developer-Site) - Entwickeln, Anpassen, Integrieren, Erweitern und Verwenden erweiterter Funktionen
 
-- [Dokumentation zu Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce) (Adobe Experience League) - [!DNL Commerce] Projekte planen, implementieren, betreiben, aktualisieren und verwalten
+- [Dokumentation zu Adobe Commerce](https://experienceleague.adobe.com/de/docs/commerce) (Adobe Experience League) - [!DNL Commerce] Projekte planen, implementieren, betreiben, aktualisieren und verwalten
 
 {{$include /help/_includes/templated/whats-new.md}}
 
