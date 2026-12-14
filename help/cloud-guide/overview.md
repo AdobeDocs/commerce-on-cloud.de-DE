@@ -24,17 +24,17 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-last-update: 2026-11-21
-source-git-commit: 4bf8c3cf92ac700adddad82436fbd71a32571604
+last-update: 2026-12-11
+source-git-commit: 717693a1835c7ac4b4901bfdca6151dd9c5e8512
 workflow-type: tm+mt
 source-wordcount: '356'
 ht-degree: 0%
 ---
 # Commerce auf Cloud-Infrastruktur
 
-Adobe Commerce on Cloud Infrastructure bietet eine automatisierte Hosting-Plattform mit einem **Self-Service**-Ansatz für das Erstellen, Bereitstellen und Verwalten Ihrer [!DNL Commerce]-Anwendung in einer Cloud-nativen Umgebung. Adobe Commerce on Cloud Infrastructure verfügt über zusätzliche Funktionen, die es von den On-Premise-Plattformen Adobe Commerce und Magento Open Source unterscheidet:
+Adobe Commerce in Cloud-Infrastrukturen bietet eine automatisierte Hosting-Plattform mit einem **Self-Service**-Ansatz für das Erstellen, Bereitstellen und Verwalten Ihrer [!DNL Commerce]-Anwendung in einer Cloud-nativen Umgebung. Adobe Commerce on Cloud Infrastructure verfügt über zusätzliche Funktionen, die es von den On-Premise-Plattformen Adobe Commerce und Magento Open Source unterscheidet:
 
-- Eine vorab bereitgestellte Infrastruktur, die PHP, MySQL (MariaDB), Redis oder Valkey, Message Queue Services ([!DNL RabbitMQ] oder [!DNL ActiveMQ]) und unterstützte Suchmaschinentechnologien umfasst.
+- Eine vorab bereitgestellte Infrastruktur, die PHP, MySQL (MariaDB), Redis oder Valkey, Nachrichtenwarteschlangendienste ([!DNL RabbitMQ] oder [!DNL ActiveMQ]) und unterstützte Suchmaschinentechnologien umfasst.
 - Git-basierter Workflow mit automatischer Erstellung und Bereitstellung für eine effiziente schnelle Entwicklung und kontinuierliche Bereitstellung jedes Mal, wenn Sie Code-Änderungen in eine Platform as a Service (PaaS)-Umgebung pushen.
 - Hochgradig anpassbare Umgebungskonfigurationsdateien und Befehlszeilenschnittstellen-Tools (Command-Line Interface, CLI) verwalten und bereitstellen.
 - Amazon Web Services (AWS)-Hosting, das eine skalierbare und sichere Umgebung für Online-Vertrieb und -Einzelhandel bietet.
@@ -43,9 +43,9 @@ Adobe Commerce on Cloud Infrastructure bietet eine automatisierte Hosting-Plattf
 
 >[!NOTE]
 >
->Weitere Informationen zur Sicherheit finden Sie unter [Checkliste für den Sicherheitsstart](https://experienceleague.adobe.com/de/docs/commerce-on-cloud/user-guide/launch/checklist#security-configuration).
+>Weitere Informationen zur Sicherheit finden Sie in der Checkliste für den [Sicherheits-Launch](https://experienceleague.adobe.com/de/docs/commerce-on-cloud/user-guide/launch/checklist#security-configuration).
 
-Sehen Sie sich den [Technologie-Stack](architecture/tech-stack.md) im Detail an oder erfahren Sie mehr über bestimmte Funktionen und unterstützte Produkte in [Cloud-Architektur für Commerce](architecture/cloud-architecture.md).
+Sehen Sie sich den [Technologie-Stack](architecture/tech-stack.md) im Detail an oder erfahren Sie mehr über bestimmte Funktionen und unterstützte Produkte in der [Cloud-Architektur für Commerce](architecture/cloud-architecture.md).
 
 <div id="recs-overview-body-1"></div>
 <div id="recs-overview-body-2"></div>
@@ -76,11 +76,11 @@ In den folgenden Abschnitten finden Sie Details zu den verschiedenen Regionen vo
 
 ## Dokumentation zu Adobe Commerce
 
-Das Handbuch zu Commerce in Cloud-Infrastrukturen setzt voraus, dass Sie über Grundkenntnisse und Kenntnisse der Adobe Commerce-Anwendung verfügen. Weitere Informationen finden Sie im [!DNL Commerce] Entwickler- und Benutzerhandbuch unten:
+Das Handbuch zu Commerce in Cloud-Infrastrukturen setzt voraus, dass Sie über Grundkenntnisse und Kenntnisse der Adobe Commerce-Anwendung verfügen. Weitere Informationen finden Sie in den [!DNL Commerce] Entwickler- und Benutzerhandbüchern unten:
 
 - [Adobe Commerce-Entwicklerdokumentation](https://developer.adobe.com/commerce/docs/) (Adobe Developer-Site) - Entwickeln, Anpassen, Integrieren, Erweitern und Verwenden erweiterter Funktionen
 
-- [Dokumentation zu Adobe Commerce](https://experienceleague.adobe.com/de/docs/commerce) (Adobe Experience League) - Planen, Implementieren, Betreiben, Aktualisieren und Verwalten Ihrer [!DNL Commerce]
+- [Dokumentation zu Adobe Commerce](https://experienceleague.adobe.com/de/docs/commerce) (Adobe Experience League) - [!DNL Commerce] Projekte planen, implementieren, betreiben, aktualisieren und verwalten
 
 {{$include /help/_includes/templated/whats-new.md}}
 
