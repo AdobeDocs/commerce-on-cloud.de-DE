@@ -69,7 +69,7 @@ Adobe Commerce in Cloud-Infrastrukturen unterstützt die folgenden Services, die
 
 ## Anzeigen konfigurierter Services und Versionen
 
-Beispielhafte Service-Definitionen und Datenträgerwerte können in der aktuellen Vorlagendatei [`services.yaml` ](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml) angezeigt werden. Die tatsächlichen standardmäßigen und unterstützten Dienstversionen hängen von Ihrer Adobe Commerce-Version und Ihrer aktuellen Cloud-Vorlage ab.
+Beispielhafte Service-Definitionen und Datenträgerwerte können in der aktuellen Vorlagendatei [`services.yaml` &#x200B;](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml) angezeigt werden. Die tatsächlichen standardmäßigen und unterstützten Dienstversionen hängen von Ihrer Adobe Commerce-Version und Ihrer aktuellen Cloud-Vorlage ab.
 
 Das folgende Beispiel zeigt Dienstdefinitionen in der Konfigurationsdatei `services.yaml`:
 
@@ -155,7 +155,7 @@ Der aktuelle standardmäßige Speicherbedarf pro Projekt beträgt 5 GB oder 5.12
 
 ## Service-Beziehungen
 
-In Adobe Commerce in Cloud-Infrastrukturprojekten bestimmen die in der Datei `.magento.app.yaml` konfigurierten Service-Beziehungen [1}, welche Services für Ihre Anwendung verfügbar sind.](../application/properties.md#relationships)
+In Adobe Commerce in Cloud-Infrastrukturprojekten bestimmen die in der Datei `.magento.app.yaml` konfigurierten Service-Beziehungen [1&rbrace;, welche Services für Ihre Anwendung verfügbar sind.](../application/properties.md#relationships)
 
 Sie können die Konfigurationsdaten für alle Service-Beziehungen aus der Umgebungsvariablen [`$MAGENTO_CLOUD_RELATIONSHIPS`](../environment/variables-cloud.md) abrufen. Die Konfigurationsdaten umfassen den Dienstnamen, den Typ und die Version sowie alle erforderlichen Verbindungsdetails wie Port-Nummer und Anmeldeinformationen.
 
