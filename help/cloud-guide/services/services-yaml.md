@@ -25,20 +25,20 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # Konfigurieren von Services
 
-Die `services.yaml` definiert die Services, die von Adobe Commerce in Cloud-Infrastrukturen wie MySQL, Redis oder Valkey sowie Elasticsearch oder OpenSearch unterstützt und verwendet werden. Sie müssen keine externen Dienstleister abonnieren.
+Die Datei `services.yaml` definiert die Services, die von Adobe Commerce in Cloud-Infrastrukturen wie MySQL, Redis oder Valkey sowie Elasticsearch oder OpenSearch unterstützt und verwendet werden. Sie müssen keine externen Dienstleister abonnieren.
 
 >[!NOTE]
 >
->Die `.magento/services.yaml` wird lokal im `.magento` des Projekts verwaltet. Während der Bereitstellung verwendet Adobe Commerce in der Cloud-Infrastruktur diese Konfiguration, um unterstützte Services für die Zielumgebung bereitzustellen. Das `.magento` Verzeichnis wird nach der Bereitstellung vom Remote-Server entfernt, sodass `services.yaml` in der bereitgestellten Umgebung nicht vorhanden ist.
+>Die Datei `.magento/services.yaml` wird lokal im Verzeichnis `.magento` Ihres Projekts verwaltet. Während der Bereitstellung verwendet Adobe Commerce in der Cloud-Infrastruktur diese Konfiguration, um unterstützte Services für die Zielumgebung bereitzustellen. Das Verzeichnis `.magento` wird nach der Bereitstellung vom Remote-Server entfernt, sodass `services.yaml` in der bereitgestellten Umgebung nicht vorhanden ist.
 
-Das Bereitstellungsskript verwendet die Konfigurationsdateien im `.magento`, um die Umgebung mit den konfigurierten Services bereitzustellen. Ein Dienst wird für die Anwendung verfügbar, wenn er in der [`relationships`](../application/properties.md#relationships) der `.magento.app.yaml` enthalten ist. Die `services.yaml`-Datei enthält die Werte _type_ und _disk_. Der Diensttyp definiert den Dienst _name_ und _version_.
+Das Bereitstellungsskript verwendet die Konfigurationsdateien im Verzeichnis `.magento`, um die Umgebung mit den konfigurierten Services bereitzustellen. Ein Dienst wird für Ihre Anwendung verfügbar, wenn er in der Eigenschaft [`relationships`](../application/properties.md#relationships) der Datei `.magento.app.yaml` enthalten ist. Die Datei `services.yaml` enthält die Werte _type_ und _Disk_. Der Diensttyp definiert den Dienst _namen_ und _Version_.
 
 Die Service-Konfiguration in `.magento/services.yaml` ist getrennt von den PHP- und Composer-Paketabhängigkeiten, die in `composer.json` definiert und in `composer.lock` gesperrt sind.
 
@@ -46,7 +46,7 @@ Die Service-Konfiguration in `.magento/services.yaml` ist getrennt von den PHP- 
 
 Wenn Sie eine Service-Konfiguration ändern, stellt eine -Bereitstellung die Umgebung mit den aktualisierten Services bereit, was sich auf die folgenden Umgebungen auswirkt:
 
-- Alle Starter-Umgebungen einschließlich `master`
+- Alle Starter-Umgebungen einschließlich Produktion `master`
 - Pro-Integrationsumgebungen
 
 {{$include /help/_includes/pro-services-support.md}}
@@ -63,15 +63,15 @@ Adobe Commerce in Cloud-Infrastrukturen unterstützt die folgenden Services, die
 - [OpenSearch](opensearch.md)
 
 >[!NOTE]
->[Aktualisieren Sie RabbitMQ sequenziell zwischen verfügbaren Versionen](https://experienceleague.adobe.com/de/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). Aktualisieren Sie beispielsweise nicht von 3.9 direkt auf 4.1.
+>[RabbitMQ sequenziell zwischen verfügbaren Versionen aktualisieren](https://experienceleague.adobe.com/de/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). Aktualisieren Sie beispielsweise nicht von 3.9 direkt auf 4.1.
 >
 >Um sicherzustellen, dass Ihre benutzerdefinierten Nachrichtenwarteschlangen nach dem Upgrade auf eine neue Version in RabbitMQ neu erstellt werden, erstellen Sie einen Trigger für eine vollständige Bereitstellung.
 
 ## Anzeigen konfigurierter Services und Versionen
 
-Sie können beispielhafte Service-Definitionen und Datenträgerwerte in der aktuellen [`services.yaml`-Datei der Vorlage anzeigen](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml). Die tatsächlichen standardmäßigen und unterstützten Dienstversionen hängen von Ihrer Adobe Commerce-Version und Ihrer aktuellen Cloud-Vorlage ab.
+Beispielhafte Service-Definitionen und Datenträgerwerte können in der aktuellen Vorlagendatei [`services.yaml` &#x200B;](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml) angezeigt werden. Die tatsächlichen standardmäßigen und unterstützten Dienstversionen hängen von Ihrer Adobe Commerce-Version und Ihrer aktuellen Cloud-Vorlage ab.
 
-Das folgende Beispiel zeigt Service-Definitionen in der `services.yaml`-Konfigurationsdatei:
+Das folgende Beispiel zeigt Dienstdefinitionen in der Konfigurationsdatei `services.yaml`:
 
 ```yaml
 mysql:
@@ -96,7 +96,7 @@ activemq-artemis:
 
 ## Service-Werte
 
-Geben Sie die Service-ID und den `type: <name>:<version>` für den Service-Typ an. Wenn der Service persistenten Speicher verwendet, müssen Sie einen Datenträgerwert angeben.
+Geben Sie die Service-ID und die Konfiguration des Diensttyps `type: <name>:<version>` an. Wenn der Service persistenten Speicher verwendet, müssen Sie einen Datenträgerwert angeben.
 
 Verwenden Sie das folgende Format:
 
@@ -108,9 +108,9 @@ Verwenden Sie das folgende Format:
 
 ### `service-id`
 
-Der `service-id` identifiziert den Service im Projekt. Sie können nur alphanumerische Kleinbuchstaben verwenden: `a` zu `z` und `0` zu `9`, z. B. `valkey`.
+Der Wert `service-id` identifiziert den Service im Projekt. Sie können nur alphanumerische Kleinbuchstaben verwenden: `a` bis `z` und `0` bis `9`, z. B. `valkey`.
 
-Dieser _service-id_-Wert wird in der [`relationships`](../application/properties.md#relationships)-Eigenschaft der `.magento.app.yaml`-Konfigurationsdatei verwendet:
+Dieser _service-id_-Wert wird in der Eigenschaft [`relationships`](../application/properties.md#relationships) der Konfigurationsdatei `.magento.app.yaml` verwendet:
 
 ```yaml
 relationships:
@@ -127,14 +127,14 @@ valkey2:
     type: valkey:<version>
 ```
 
-Umbenennen eines Dienstes in der `services.yaml`:
+Umbenennen eines Dienstes in der Datei `services.yaml`:
 
 - Öffnen Sie den vorhandenen Dienst, bevor Sie einen Dienst mit dem von Ihnen angegebenen neuen Namen erstellen.
-- Alle vorhandenen Daten für den Service werden entfernt. Adobe empfiehlt, [Ihre Starter-Umgebung zu sichern](../storage/snapshots.md) bevor Sie den Namen eines vorhandenen Services ändern.
+- Alle vorhandenen Daten für den Service werden entfernt. Adobe empfiehlt, [die Starterumgebung](../storage/snapshots.md) zu sichern, bevor Sie den Namen eines bestehenden Services ändern.
 
 ### `type`
 
-Der `type` gibt den Namen und die Version des Services an. Beispiel:
+Der Wert `type` gibt den Namen und die Version des Services an. Beispiel:
 
 ```yaml
 mysql:
@@ -143,7 +143,7 @@ mysql:
 
 ### `disk`
 
-Der `disk` gibt die Größe des persistenten Festplattenspeichers (in MB) an, der dem Service zugewiesen werden soll. Dienste, die persistenten Speicher verwenden, wie MySQL, müssen einen Festplattenwert angeben. Dienste, die Speicher anstelle von persistentem Speicher verwenden, wie z. B. Valley, benötigen keinen Festplattenwert.
+Der Wert `disk` gibt die Größe des persistenten Festplattenspeichers (in MB) an, der dem Service zugewiesen werden soll. Dienste, die persistenten Speicher verwenden, wie MySQL, müssen einen Festplattenwert angeben. Dienste, die Speicher anstelle von persistentem Speicher verwenden, wie z. B. Valley, benötigen keinen Festplattenwert.
 
 ```yaml
 mysql:
@@ -155,9 +155,9 @@ Der aktuelle standardmäßige Speicherbedarf pro Projekt beträgt 5 GB oder 5.12
 
 ## Service-Beziehungen
 
-In Adobe Commerce in Cloud-Infrastrukturprojekten bestimmen Service[Beziehungen](../application/properties.md#relationships), die in der `.magento.app.yaml`-Datei konfiguriert sind, welche Services für Ihre Anwendung verfügbar sind.
+In Adobe Commerce in Cloud-Infrastrukturprojekten bestimmen die in der Datei `.magento.app.yaml` konfigurierten Service-Beziehungen [1&rbrace;, welche Services für Ihre Anwendung verfügbar sind.](../application/properties.md#relationships)
 
-Sie können die Konfigurationsdaten für alle Service-Beziehungen aus der [`$MAGENTO_CLOUD_RELATIONSHIPS`](../environment/variables-cloud.md) Umgebungsvariablen abrufen. Die Konfigurationsdaten umfassen den Dienstnamen, den Typ und die Version sowie alle erforderlichen Verbindungsdetails wie Port-Nummer und Anmeldeinformationen.
+Sie können die Konfigurationsdaten für alle Service-Beziehungen aus der Umgebungsvariablen [`$MAGENTO_CLOUD_RELATIONSHIPS`](../environment/variables-cloud.md) abrufen. Die Konfigurationsdaten umfassen den Dienstnamen, den Typ und die Version sowie alle erforderlichen Verbindungsdetails wie Port-Nummer und Anmeldeinformationen.
 
 ### Überprüfen von Beziehungen aus Ihrer lokalen Entwicklungsumgebung
 
@@ -167,7 +167,7 @@ Sie können die Konfigurationsdaten für alle Service-Beziehungen aus der [`$MAG
    magento-cloud relationships
    ```
 
-1. Bestätigen Sie die `service` und `type` aus der Antwort. Die Antwort enthält Verbindungsinformationen wie IP-Adresse und Port-Nummer.
+1. Bestätigen Sie `service` und `type` in der Antwort. Die Antwort enthält Verbindungsinformationen wie IP-Adresse und Port-Nummer.
 
    >Abgekürzte Beispielantwort
 
@@ -205,38 +205,42 @@ Sie können die Konfigurationsdaten für alle Service-Beziehungen aus der [`$MAG
    php ./vendor/bin/ece-tools env:config:show services
    ```
 
-1. Bestätigen Sie die `service` und `type` aus der Antwort. Die Antwort enthält Verbindungsinformationen wie IP-Adresse, Portnummer sowie die erforderlichen Benutzernamen- und Kennwortberechtigungen.
+1. Bestätigen Sie `service` und `type` in der Antwort. Die Antwort enthält Verbindungsinformationen wie IP-Adresse, Portnummer sowie die erforderlichen Benutzernamen- und Kennwortberechtigungen.
 
 ## Service-Versionen
 
-Versionen, die in der Cloud-Infrastruktur bereitgestellt und getestet wurden, bestimmen die Service-Version und Kompatibilitätsunterstützung für Adobe Commerce in der Cloud-Infrastruktur, die sich manchmal von den Versionen unterscheiden, die von lokalen Adobe Commerce-Bereitstellungen unterstützt werden. Siehe [Systemanforderungen](https://experienceleague.adobe.com/de/docs/commerce-operations/installation-guide/system-requirements) im _Installationshandbuch_ für eine Liste der Abhängigkeiten von Drittanbieterprogrammen, die Adobe mit bestimmten Adobe Commerce- und Magento Open Source-Versionen getestet hat.
+Versionen, die in der Cloud-Infrastruktur bereitgestellt und getestet wurden, bestimmen die Service-Version und Kompatibilitätsunterstützung für Adobe Commerce in der Cloud-Infrastruktur, die sich manchmal von den Versionen unterscheiden, die von lokalen Adobe Commerce-Bereitstellungen unterstützt werden. Eine Liste der Abhängigkeiten von Drittanbieterprogrammen, die Adobe mit bestimmten Adobe Commerce- und Magento Open Source-Versionen getestet hat, finden Sie unter [Systemanforderungen](https://experienceleague.adobe.com/de/docs/commerce-operations/installation-guide/system-requirements) im _Installationshandbuch_.
 
 ### Software-EOL-Prüfungen
 
-Während des Bereitstellungsprozesses überprüft das `ece-tools`-Paket die installierten Service-Versionen für jeden Service mit den Ablaufdaten (End of Life, EOL).
+Während des Bereitstellungsprozesses überprüft das `ece-tools`-Paket installierte Service-Versionen für jeden Service mit den Ablaufdaten (End of Life, EOL).
 
 - Wenn eine Service-Version innerhalb von drei Monaten nach dem Ende der Nutzungsdauer veröffentlicht wird, wird im Bereitstellungsprotokoll eine Benachrichtigung angezeigt.
 - Wenn das Ende der Nutzungsdauer in der Vergangenheit liegt, wird eine Warnmeldung angezeigt.
 
-Um die Speichersicherheit aufrechtzuerhalten, aktualisieren Sie installierte Softwareversionen, bevor sie das Ende der Nutzungsdauer erreichen. Die EOL-Daten können in der `eol.yaml`-Datei [ece-tools“ eingesehen &#x200B;](https://github.com/magento/ece-tools/blob/develop/config/eol.yaml).
+Um die Speichersicherheit aufrechtzuerhalten, aktualisieren Sie installierte Softwareversionen, bevor sie das Ende der Nutzungsdauer erreichen. Die EOL-Daten können in der Datei `eol.yaml` von [ece-tools&#39;](https://github.com/magento/ece-tools/blob/develop/config/eol.yaml) eingesehen werden.
 
 ### Zu OpenSearch migrieren
 
 {{elasticsearch-support}}
 
-Informationen zu Adobe Commerce Version 2.4.4 und höher finden Sie unter [Einrichten des OpenSearch-Service](opensearch.md).
+Informationen zu Adobe Commerce Version 2.4.4 und höher finden Sie unter [Einrichten des OpenSearch-Services](opensearch.md).
 
 ## Service-Version ändern
 
 Sie können die installierte Version des Services aktualisieren, um die Kompatibilität mit der Adobe Commerce-Version zu gewährleisten, die in Ihrer Cloud-Umgebung bereitgestellt wird.
 
-Ein Downgrade der Service-Version für einen installierten Service ist nicht direkt möglich. Sie können jedoch einen Service mit der erforderlichen Version erstellen. Siehe [Downgrade-Service-](#downgrade-version).
+Ein Downgrade der Service-Version für einen installierten Service ist nicht direkt möglich. Sie können jedoch einen Service mit der erforderlichen Version erstellen. Siehe [Downgrade-Service-Version](#downgrade-version).
 
 ### Upgrade der installierten Dienstversion
 
-Sie können die installierte Version des Services aktualisieren, indem Sie die Service-Konfiguration in der `services.yaml`-Datei aktualisieren.
+Sie können die installierte Dienstversion aktualisieren, indem Sie die Dienstkonfiguration in der Datei `services.yaml` aktualisieren.
 
-1. Ändern Sie den [`type`](#type) für den Dienst in der `.magento/services.yaml`:
+>[!IMPORTANT]
+>
+>In Adobe Commerce in der Cloud-Infrastruktur ist ein direktes Upgrade von MariaDB von Version 10.4 auf 11.4 nicht möglich. Upgrade von 10.4 auf 10.11 zuerst, dann von 10.11 auf 11.4. Verwenden Sie `type: mysql:10.11` für das erste Upgrade und `type: mysql:11.4` für das zweite. Warten Sie, bis jede Bereitstellung abgeschlossen ist, und [überprüfen Sie die Service-Version](#service-relationships), bevor Sie mit der nächsten Aktualisierung fortfahren.
+
+1. Ändern Sie den Wert [`type`](#type) für den Dienst in der Datei `.magento/services.yaml`:
 
    > Ursprüngliche Service-Definition
 
@@ -276,19 +280,19 @@ Ein Downgrade eines installierten Services ist nicht direkt möglich. Sie haben 
 
 1. Erstellen Sie einen Service und speichern Sie die Daten aus dem vorhandenen Service.
 
-Wenn Sie die Service-Version ändern, müssen Sie die Service-Konfiguration in der `services.yaml`-Datei aktualisieren und die Beziehungen in der `.magento.app.yaml`-Datei aktualisieren.
+Wenn Sie die Dienstversion ändern, müssen Sie die Dienstkonfiguration in der Datei `services.yaml` aktualisieren und die Beziehungen in der Datei `.magento.app.yaml` aktualisieren.
 
 #### Herunterstufen einer Dienstversion durch Umbenennen eines vorhandenen Dienstes
 
-1. Benennen Sie den vorhandenen Service in der `.magento/services.yaml` um und ändern Sie die Version.
+1. Benennen Sie den vorhandenen Service in der Datei `.magento/services.yaml` um und ändern Sie die Version.
 
    >[!WARNING]
    >
    >Beim Umbenennen eines vorhandenen Dienstes wird dieser ersetzt und alle Daten werden gelöscht. Wenn Sie die Daten beibehalten müssen, erstellen Sie einen Service, anstatt den vorhandenen Service umzubenennen.
 
-   Um beispielsweise die MariaDB-Version für den Service _mysql_ von Version 10.4 auf 10.3 herunterzustufen, ändern Sie die vorhandene Konfiguration _service-id_ und _type_.
+   Um beispielsweise die MariaDB-Version für den _mysql_-Dienst von Version 10.4 auf 10.3 herunterzustufen, ändern Sie die vorhandene _service-id_- und _type_-Konfiguration.
 
-   > `services.yaml`
+   > Ursprüngliche Definition für `services.yaml`
 
    ```yaml
    mysql:
@@ -296,7 +300,7 @@ Wenn Sie die Service-Version ändern, müssen Sie die Service-Konfiguration in d
        disk: 5120
    ```
 
-   > Neue `services.yaml`
+   > Neue Definition für `services.yaml`
 
    ```yaml
    mysql2:
@@ -304,16 +308,16 @@ Wenn Sie die Service-Version ändern, müssen Sie die Service-Konfiguration in d
         disk: 5120
    ```
 
-1. Aktualisieren Sie die Beziehungen in der `.magento.app.yaml`.
+1. Aktualisieren Sie die Beziehungen in der Datei `.magento.app.yaml`.
 
-   > `.magento.app.yaml` Originalkonfiguration
+   > Ursprüngliche `.magento.app.yaml`-Konfiguration
 
    ```yaml
    relationships:
        database: "mysql:mysql"
    ```
 
-   > Aktualisierte `.magento.app.yaml`
+   > Konfiguration `.magento.app.yaml` aktualisiert
 
    ```yaml
    relationships:
@@ -324,7 +328,7 @@ Wenn Sie die Service-Version ändern, müssen Sie die Service-Konfiguration in d
 
 #### Herunterstufen eines Services durch Erstellen eines Services
 
-1. Fügen Sie der `services.yaml`-Datei für Ihr Projekt eine Service-Definition mit der heruntergestuften Versionsspezifikation hinzu. Siehe _mysql2_ im folgenden Beispiel:
+1. Fügen Sie der Datei `services.yaml` für Ihr Projekt eine Service-Definition mit der heruntergestuften Versionsspezifikation hinzu. Siehe _mysql2_ im folgenden Beispiel:
 
    > services.yaml
 
@@ -337,16 +341,16 @@ Wenn Sie die Service-Version ändern, müssen Sie die Service-Konfiguration in d
        disk: 5120
    ```
 
-1. Um den neuen Service zu verwenden, ändern Sie die Beziehungskonfiguration in der `.magento.app.yaml`.
+1. Um den neuen Service zu verwenden, ändern Sie die Beziehungskonfiguration in der Datei `.magento.app.yaml`.
 
-   > `.magento.app.yaml` Originalkonfiguration
+   > Ursprüngliche `.magento.app.yaml`-Konfiguration
 
    ```yaml
    relationships:
        database: "mysql:mysql"
    ```
 
-   > Neue `.magento.app.yaml`
+   > Neue `.magento.app.yaml`-Konfiguration
 
    ```yaml
    relationships:
